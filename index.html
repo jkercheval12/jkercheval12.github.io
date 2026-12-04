@@ -7,15 +7,17 @@
   <meta name="description" content="Jake Kercheval's STEM portfolio: engineering, computer science, and CAD projects.">
   <style>
     :root {
-      --bg: #11150f;
-      --panel: #1a2017;
-      --line: #2d3527;
-      --text: #eef0e6;
-      --muted: #a9ae9b;
-      --accent: #7fb56c;     /* leaf green */
-      --accent-dark: #4f7d44;
-      --brown: #b5865a;      /* warm brown */
-      --brown-soft: #2a2119;
+      /* Palette: Subtle Elegance (#020403, #5F2E1B, #1A2324, #141413) */
+      --bg: #141413;
+      --deep: #020403;
+      --panel: #1a2324;
+      --line: #2a3536;
+      --text: #eeece8;
+      --muted: #a7aca9;
+      --accent: #c98a63;     /* lighter tint of #5F2E1B so it's readable as text */
+      --accent-dark: #5f2e1b;
+      --brown: #c98a63;
+      --brown-soft: #2a1b14;
       --todo: #f0b44c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,7 +34,7 @@
     /* Nav */
     nav {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(17,21,15,0.9);
+      background: rgba(2,4,3,0.88);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
@@ -70,14 +72,14 @@
     /* Hero */
     .hero-wrap {
       background:
-        radial-gradient(ellipse 60% 70% at 85% 20%, rgba(127,181,108,0.16), transparent 70%),
-        radial-gradient(ellipse 50% 60% at 10% 90%, rgba(181,134,90,0.14), transparent 70%);
+        radial-gradient(ellipse 60% 70% at 85% 20%, rgba(95,46,27,0.35), transparent 70%),
+        radial-gradient(ellipse 50% 60% at 10% 90%, rgba(26,35,36,0.9), transparent 70%);
       border-bottom: 1px solid var(--line);
     }
     .hero { padding-top: 104px; padding-bottom: 104px; }
     .hero .tag {
       display: inline-block; color: var(--brown); font-weight: 600; margin-bottom: 16px;
-      background: var(--brown-soft); border: 1px solid #4a3a2a; border-radius: 999px;
+      background: var(--brown-soft); border: 1px solid #4a2c1f; border-radius: 999px;
       padding: 4px 14px; font-size: 0.9rem;
     }
     .hero h1 .hl { color: var(--accent); }
@@ -88,7 +90,7 @@
       border: 1px solid var(--accent);
     }
     .btn { color: var(--accent); transition: background 0.2s, color 0.2s; }
-    .btn.primary { background: var(--accent); color: #10150d; }
+    .btn.primary { background: var(--accent-dark); color: var(--text); border-color: var(--accent-dark); }
     .btn:hover { text-decoration: none; background: var(--accent-dark); color: var(--text); border-color: var(--accent-dark); }
 
     /* Projects */
@@ -104,7 +106,7 @@
     }
     .card .img {
       aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, #22301d 0%, #2c241b 100%);
+      background: linear-gradient(135deg, #1a2324 0%, #2a1b14 100%);
       display: flex; align-items: center; justify-content: center;
       color: var(--muted); font-size: 0.9rem; border-bottom: 1px solid var(--line);
     }
@@ -112,7 +114,7 @@
     .chips { display: flex; gap: 6px; flex-wrap: wrap; }
     .chip {
       font-size: 0.78rem; padding: 2px 10px; border-radius: 999px;
-      background: var(--brown-soft); color: #d2b393; border: 1px solid #4a3a2a;
+      background: var(--brown-soft); color: #d9a383; border: 1px solid #4a2c1f;
     }
     .card ul { padding-left: 18px; color: var(--muted); font-size: 0.95rem; }
     .card .more { margin-top: auto; padding-top: 8px; font-weight: 600; }
@@ -134,7 +136,7 @@
     .about { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: start; }
     .photo {
       width: 220px; height: 220px; border-radius: 16px;
-      background: linear-gradient(135deg, #22301d 0%, #2c241b 100%);
+      background: linear-gradient(135deg, #1a2324 0%, #2a1b14 100%);
       border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
       color: var(--muted); font-size: 0.9rem; text-align: center; padding: 12px;
     }
@@ -150,6 +152,7 @@
     /* Contact + footer */
     .contact-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
     footer {
+      background: var(--deep);
       border-top: 1px solid var(--line); color: var(--muted);
       text-align: center; padding: 28px 24px; font-size: 0.9rem;
     }
