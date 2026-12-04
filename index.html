@@ -7,13 +7,16 @@
   <meta name="description" content="Jake Kercheval's STEM portfolio: engineering, computer science, and CAD projects.">
   <style>
     :root {
-      --bg: #0f1115;
-      --panel: #171a21;
-      --line: #262b36;
-      --text: #e8eaef;
-      --muted: #9aa3b2;
-      --accent: #4fa3ff;
-      --todo: #f5b84b;
+      --bg: #11150f;
+      --panel: #1a2017;
+      --line: #2d3527;
+      --text: #eef0e6;
+      --muted: #a9ae9b;
+      --accent: #7fb56c;     /* leaf green */
+      --accent-dark: #4f7d44;
+      --brown: #b5865a;      /* warm brown */
+      --brown-soft: #2a2119;
+      --todo: #f0b44c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -29,7 +32,7 @@
     /* Nav */
     nav {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(15,17,21,0.92);
+      background: rgba(17,21,15,0.9);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
@@ -45,6 +48,11 @@
     section { max-width: 1000px; margin: 0 auto; padding: 72px 24px; }
     h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.15; }
     h2 { font-size: 1.8rem; margin-bottom: 8px; }
+    h2::after {
+      content: ""; display: block; width: 44px; height: 3px;
+      background: var(--brown); border-radius: 2px; margin-top: 8px;
+    }
+    .logo span { color: var(--accent); }
     h3 { font-size: 1.2rem; margin-bottom: 6px; }
     .section-sub { color: var(--muted); margin-bottom: 32px; }
 
@@ -60,25 +68,43 @@
     }
 
     /* Hero */
-    .hero { padding-top: 96px; padding-bottom: 96px; }
-    .hero .tag { color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+    .hero-wrap {
+      background:
+        radial-gradient(ellipse 60% 70% at 85% 20%, rgba(127,181,108,0.16), transparent 70%),
+        radial-gradient(ellipse 50% 60% at 10% 90%, rgba(181,134,90,0.14), transparent 70%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero { padding-top: 104px; padding-bottom: 104px; }
+    .hero .tag {
+      display: inline-block; color: var(--brown); font-weight: 600; margin-bottom: 16px;
+      background: var(--brown-soft); border: 1px solid #4a3a2a; border-radius: 999px;
+      padding: 4px 14px; font-size: 0.9rem;
+    }
+    .hero h1 .hl { color: var(--accent); }
     .hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 640px; margin-top: 18px; }
     .btns { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
     .btn {
       padding: 10px 18px; border-radius: 8px; font-weight: 600;
       border: 1px solid var(--accent);
     }
-    .btn.primary { background: var(--accent); color: #0b0d12; }
-    .btn:hover { text-decoration: none; opacity: 0.9; }
+    .btn { color: var(--accent); transition: background 0.2s, color 0.2s; }
+    .btn.primary { background: var(--accent); color: #10150d; }
+    .btn:hover { text-decoration: none; background: var(--accent-dark); color: var(--text); border-color: var(--accent-dark); }
 
     /* Projects */
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
     .card {
       background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
       overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px); border-color: var(--accent-dark);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
     }
     .card .img {
-      aspect-ratio: 16 / 9; background: #1e222b;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #22301d 0%, #2c241b 100%);
       display: flex; align-items: center; justify-content: center;
       color: var(--muted); font-size: 0.9rem; border-bottom: 1px solid var(--line);
     }
@@ -86,14 +112,17 @@
     .chips { display: flex; gap: 6px; flex-wrap: wrap; }
     .chip {
       font-size: 0.78rem; padding: 2px 10px; border-radius: 999px;
-      background: #1f2633; color: #b9c6dc; border: 1px solid var(--line);
+      background: var(--brown-soft); color: #d2b393; border: 1px solid #4a3a2a;
     }
     .card ul { padding-left: 18px; color: var(--muted); font-size: 0.95rem; }
     .card .more { margin-top: auto; padding-top: 8px; font-weight: 600; }
 
     /* Skills */
     .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
-    .skill-box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    .skill-box {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+      border-top: 3px solid var(--accent-dark);
+    }
     .skill-box ul { list-style: none; color: var(--muted); }
     .skill-box li { padding: 3px 0; }
 
@@ -104,7 +133,8 @@
     /* About */
     .about { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: start; }
     .photo {
-      width: 220px; height: 220px; border-radius: 16px; background: #1e222b;
+      width: 220px; height: 220px; border-radius: 16px;
+      background: linear-gradient(135deg, #22301d 0%, #2c241b 100%);
       border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
       color: var(--muted); font-size: 0.9rem; text-align: center; padding: 12px;
     }
@@ -125,7 +155,7 @@
 
   <nav>
     <div class="nav-inner">
-      <a href="#top" class="logo">Jake Kercheval</a>
+      <a href="#top" class="logo">Jake <span>Kercheval</span></a>
       <div class="nav-links">
         <a href="#projects">Projects</a>
         <a href="#certifications">Certifications</a>
@@ -138,9 +168,10 @@
   </nav>
 
   <!-- ========== HERO ========== -->
+  <div class="hero-wrap">
   <section class="hero" id="top">
     <p class="tag">Engineering &middot; Computer Science &middot; CAD</p>
-    <h1>Hi, I'm Jake.<br>I design, build, and code things.</h1>
+    <h1>Hi, I'm Jake.<br>I <span class="hl">design, build, and code</span> things.</h1>
     <p class="lead">
       I'm an 11th grader at Ross School in Sag Harbor, NY, interested in mechanical engineering and computer science.
       This is where I document what I've built, what broke, and what I learned fixing it.
@@ -151,6 +182,7 @@
       <a href="#contact" class="btn">Get in touch</a>
     </div>
   </section>
+  </div>
 
   <!-- ========== PROJECTS ========== -->
   <section id="projects">
@@ -242,7 +274,7 @@
     <div class="beyond">
       <div class="skill-box">
         <h3>SMART Robotics Technician Certification</h3>
-        <p style="color: var(--accent); font-weight: 600; margin-bottom: 8px;">Carnegie Mellon Robotics Academy &middot; June 2026</p>
+        <p style="color: var(--brown); font-weight: 600; margin-bottom: 8px;">Carnegie Mellon Robotics Academy &middot; June 2026</p>
         <p>Completed over 200 hours of hands-on coursework in software, fabrication, electrical systems, and mechanical engineering, and earned five micro-certificates along the way, one for each area of robotics and engineering.</p>
         <div class="chips" style="margin-top: 12px;">
           <span class="chip">Software</span>
@@ -331,8 +363,7 @@
     <p class="section-sub">Want to talk about a project? Reach out.</p>
     <div class="contact-links">
       <a href="https://github.com/jkercheval12" class="btn">GitHub</a>
-      <a href="#" class="btn">Email</a>
-      <span class="todo">TODO: add a school or personal email (no phone number or home address)</span>
+      <a href="mailto:jakevictorkercheval@gmail.com" class="btn">jakevictorkercheval@gmail.com</a>
     </div>
   </section>
 
