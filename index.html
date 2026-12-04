@@ -138,6 +138,10 @@
       border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
       color: var(--muted); font-size: 0.9rem; text-align: center; padding: 12px;
     }
+    img.photo {
+      display: block; padding: 0; object-fit: cover; object-position: center 25%;
+      border: 3px solid var(--accent-dark);
+    }
     .about p { color: var(--muted); margin-bottom: 12px; }
     @media (max-width: 640px) {
       .about { grid-template-columns: 1fr; }
@@ -348,7 +352,7 @@
   <section id="about">
     <h2>About Me</h2>
     <div class="about" style="margin-top: 24px;">
-      <div class="photo">[ Your photo ]</div>
+      <img class="photo" src="jake.png" alt="Photo of Jake Kercheval">
       <div>
         <p><span class="todo">TODO: 1 paragraph on how you got into engineering (a specific moment or first project)</span></p>
         <p><span class="todo">TODO: 1 paragraph on what you want to study and build next</span></p>
