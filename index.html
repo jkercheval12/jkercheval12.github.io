@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jake Kercheval | Engineering Portfolio</title>
+  <meta name="description" content="Jake Kercheval's STEM portfolio: engineering, computer science, and CAD projects.">
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --line: #262b36;
+      --text: #e8eaef;
+      --muted: #9aa3b2;
+      --accent: #4fa3ff;
+      --todo: #f5b84b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(15,17,21,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1000px; margin: 0 auto; padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .logo { font-weight: 700; letter-spacing: 0.5px; color: var(--text); }
+    .nav-links { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    section { max-width: 1000px; margin: 0 auto; padding: 72px 24px; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.15; }
+    h2 { font-size: 1.8rem; margin-bottom: 8px; }
+    h3 { font-size: 1.2rem; margin-bottom: 6px; }
+    .section-sub { color: var(--muted); margin-bottom: 32px; }
+
+    /* Placeholder notes: delete these once the real content is in */
+    .todo {
+      display: inline-block;
+      color: var(--todo);
+      border: 1px dashed var(--todo);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.85rem;
+      margin: 6px 0;
+    }
+
+    /* Hero */
+    .hero { padding-top: 96px; padding-bottom: 96px; }
+    .hero .tag { color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+    .hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 640px; margin-top: 18px; }
+    .btns { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 10px 18px; border-radius: 8px; font-weight: 600;
+      border: 1px solid var(--accent);
+    }
+    .btn.primary { background: var(--accent); color: #0b0d12; }
+    .btn:hover { text-decoration: none; opacity: 0.9; }
+
+    /* Projects */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card .img {
+      aspect-ratio: 16 / 9; background: #1e222b;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.9rem; border-bottom: 1px solid var(--line);
+    }
+    .card .body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      font-size: 0.78rem; padding: 2px 10px; border-radius: 999px;
+      background: #1f2633; color: #b9c6dc; border: 1px solid var(--line);
+    }
+    .card ul { padding-left: 18px; color: var(--muted); font-size: 0.95rem; }
+    .card .more { margin-top: auto; padding-top: 8px; font-weight: 600; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .skill-box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    .skill-box ul { list-style: none; color: var(--muted); }
+    .skill-box li { padding: 3px 0; }
+
+    /* Beyond the lab */
+    .beyond { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .beyond .skill-box p { color: var(--muted); }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: start; }
+    .photo {
+      width: 220px; height: 220px; border-radius: 16px; background: #1e222b;
+      border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.9rem; text-align: center; padding: 12px;
+    }
+    .about p { color: var(--muted); margin-bottom: 12px; }
+    @media (max-width: 640px) {
+      .about { grid-template-columns: 1fr; }
+    }
+
+    /* Contact + footer */
+    .contact-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
+    footer {
+      border-top: 1px solid var(--line); color: var(--muted);
+      text-align: center; padding: 28px 24px; font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#top" class="logo">Jake Kercheval</a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#beyond">Beyond the Lab</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="top">
+    <p class="tag">Engineering &middot; Computer Science &middot; CAD</p>
+    <h1>Hi, I'm Jake.<br>I design, build, and code things.</h1>
+    <p class="lead">
+      I'm an 11th grader at Ross School in Sag Harbor, NY, interested in mechanical engineering and computer science.
+      This is where I document what I've built, what broke, and what I learned fixing it.
+    </p>
+    <span class="todo">TODO: rewrite this intro in your own words (2–3 sentences)</span>
+    <div class="btns">
+      <a href="#projects" class="btn primary">See my projects</a>
+      <a href="#contact" class="btn">Get in touch</a>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="section-sub">For each one: the problem, how I built it, what went wrong, and what I'd do differently.</p>
+
+    <div class="grid">
+
+      <!-- Project 0 -->
+      <article class="card">
+        <div class="img">[ Screenshot of Grade Gauger ]</div>
+        <div class="body">
+          <h3>Grade Gauger</h3>
+          <div class="chips">
+            <span class="chip">Computer Science</span>
+            <span class="chip">Java</span>
+          </div>
+          <p><span class="todo">TODO: one sentence on what Grade Gauger does</span></p>
+          <ul>
+            <li>Goal: <span class="todo">TODO</span></li>
+            <li>How it works: <span class="todo">TODO</span></li>
+            <li>What I learned: <span class="todo">TODO</span></li>
+          </ul>
+          <a href="#" class="more">View code &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Project 1 -->
+      <article class="card">
+        <div class="img">[ Photo of the EV chassis ]</div>
+        <div class="body">
+          <h3>Electric Vehicle Build</h3>
+          <div class="chips">
+            <span class="chip">Mechanical</span>
+            <span class="chip">Tinkercad</span>
+            <span class="chip">3D Printing</span>
+          </div>
+          <p>A small electric vehicle with a 3D-printed chassis I designed, driven by a 12V GA37RG gear motor through bevel gears.</p>
+          <ul>
+            <li>Goal: <span class="todo">TODO</span></li>
+            <li>Biggest challenge: <span class="todo">TODO</span></li>
+            <li>Result / what I learned: <span class="todo">TODO</span></li>
+          </ul>
+          <a href="#" class="more">Build log &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="card">
+        <div class="img">[ Modernity project image ]</div>
+        <div class="body">
+          <h3>Modernity Project <span class="chip">Coming soon</span></h3>
+          <div class="chips">
+            <span class="chip">Tag</span>
+          </div>
+          <p><span class="todo">TODO: one-sentence description once you start it</span></p>
+          <ul>
+            <li>Goal: <span class="todo">TODO</span></li>
+            <li>Challenge: <span class="todo">TODO</span></li>
+            <li>Result: <span class="todo">TODO</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="card">
+        <div class="img">[ Senior project image ]</div>
+        <div class="body">
+          <h3>Senior Project <span class="chip">Coming soon</span></h3>
+          <div class="chips">
+            <span class="chip">Capstone</span>
+          </div>
+          <p><span class="todo">TODO: one-sentence description once you start it</span></p>
+          <ul>
+            <li>Goal: <span class="todo">TODO</span></li>
+            <li>Challenge: <span class="todo">TODO</span></li>
+            <li>Result: <span class="todo">TODO</span></li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ========== SKILLS ========== -->
+  <section id="skills">
+    <h2>Skills &amp; Tools</h2>
+    <p class="section-sub">What I work with. <span class="todo">TODO: add or remove anything that isn't accurate</span></p>
+    <div class="skills">
+      <div class="skill-box">
+        <h3>Programming</h3>
+        <ul>
+          <li>Java</li>
+          <li>HTML / CSS</li>
+        </ul>
+      </div>
+      <div class="skill-box">
+        <h3>CAD &amp; Fabrication</h3>
+        <ul>
+          <li>Onshape</li>
+          <li>Tinkercad</li>
+          <li>Bambu Lab 3D printing</li>
+        </ul>
+      </div>
+      <div class="skill-box">
+        <h3>Electronics</h3>
+        <ul>
+          <li>DC gear motors</li>
+          <li><span class="todo">TODO: add as you learn</span></li>
+        </ul>
+      </div>
+      <div class="skill-box">
+        <h3>Currently Learning</h3>
+        <ul>
+          <li>Electrical engineering basics</li>
+          <li>AP Calculus, CS, Bio, Environmental Science (self-study)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BEYOND THE LAB ========== -->
+  <section id="beyond">
+    <h2>Beyond the Lab</h2>
+    <p class="section-sub">What I do outside of building things.</p>
+    <div class="beyond">
+      <div class="skill-box">
+        <h3>Basketball Team Captain</h3>
+        <p><span class="todo">TODO: what leading the team has taught you</span></p>
+      </div>
+      <div class="skill-box">
+        <h3>Lifeguard</h3>
+        <p><span class="todo">TODO: certification, where, how long</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about" style="margin-top: 24px;">
+      <div class="photo">[ Your photo ]</div>
+      <div>
+        <p><span class="todo">TODO: 1 paragraph on how you got into engineering (a specific moment or first project)</span></p>
+        <p><span class="todo">TODO: 1 paragraph on what you want to study and build next</span></p>
+        <p><a href="#">Download my resume (PDF)</a> <span class="todo">TODO: upload resume.pdf to the repo</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="section-sub">Want to talk about a project? Reach out.</p>
+    <div class="contact-links">
+      <a href="https://github.com/jkercheval12" class="btn">GitHub</a>
+      <a href="#" class="btn">Email</a>
+      <span class="todo">TODO: add a school or personal email (no phone number or home address)</span>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Jake Kercheval &middot; Hosted on GitHub Pages
+  </footer>
+
+</body>
+</html>
