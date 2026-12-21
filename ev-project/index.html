@@ -33,12 +33,12 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 nav{display:flex;gap:4px;overflow-x:auto}
 nav a{color:var(--mute);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px;white-space:nowrap}
 nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel);outline:none}
-@media(max-width:640px){nav{display:none}}
+@media(max-width:640px){nav a:not(:last-child){display:none}}
 </style>
 <header><div class="wrap">
-  <a class="brand" href="#top"><i></i>Jake Kercheval</a>
+  <a class="brand" href="../"><i></i>Jake Kercheval</a>
   <nav>
-    <a href="#challenge">Challenge</a><a href="#design">Design</a><a href="#build">Build</a><a href="#problems">Problems</a><a href="#final">Final</a><a href="#code">Code</a><a href="#results">Results</a><a href="#learned">Learned</a>
+    <a href="#challenge">Challenge</a><a href="#design">Design</a><a href="#build">Build</a><a href="#problems">Problems</a><a href="#final">Final</a><a href="#code">Code</a><a href="#results">Results</a><a href="#learned">Learned</a><a href="../#projects">&larr; Portfolio</a>
   </nav>
 </div></header>
 
