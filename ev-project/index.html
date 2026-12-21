@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electric Vehicle project</title>
+<meta name="claude:search" content="A dark, green-glow project page for a student-built Science Olympiad electric vehicle. It covers the challenge, the 3D printed chassis design, the build process with photos, a table of problems and fixes, and the Arduino control code. Looks like a modern engineering SaaS landing page with a near-black background and bright green accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060a08;--panel:#0d1411;--line:#1c2a23;--ink:#eef5f1;--mute:#93a69c;--green:#2ee88a;--green2:#14b866}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0;font-weight:600}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+p{margin:0 0 14px;color:var(--mute);max-width:68ch}
+img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;border-radius:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(6,10,8,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{font:600 18px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{color:var(--mute);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel);outline:none}
+@media(max-width:640px){nav{display:none}}
+</style>
+<header><div class="wrap">
+  <a class="brand" href="#top"><i></i>Jake Kercheval</a>
+  <nav>
+    <a href="#challenge">Challenge</a><a href="#design">Design</a><a href="#build">Build</a><a href="#problems">Problems</a><a href="#final">Final</a><a href="#code">Code</a><a href="#results">Results</a><a href="#learned">Learned</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{position:relative;padding:72px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(60% 50% at 70% 40%,rgba(46,232,138,.22),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(20,184,102,.14),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 70% at 60% 40%,#000,transparent);opacity:.5;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--green);border:1px solid rgba(46,232,138,.35);background:rgba(46,232,138,.08);padding:6px 12px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:clamp(38px,6vw,60px);letter-spacing:-.02em}
+.hero h1 span{color:var(--green)}
+.hero p{font-size:17px;margin:20px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none}
+.btn.main{background:var(--green);color:#03140b;box-shadow:0 0 28px rgba(46,232,138,.35)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+.shot{position:relative;width:fit-content;max-width:100%;justify-self:center;padding:10px;border-radius:20px;background:linear-gradient(160deg,rgba(46,232,138,.45),rgba(46,232,138,.05) 40%,var(--line));box-shadow:0 30px 80px -20px rgba(46,232,138,.35)}
+.shot img{border-radius:12px}
+.ph-hero{width:min(460px,80vw);aspect-ratio:4/3;display:grid;place-items:center;border:1px dashed var(--line);border-radius:12px;background:var(--panel);color:var(--mute);font-size:14px}
+.shot figcaption{position:absolute;left:24px;bottom:24px;right:24px;background:rgba(6,10,8,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--mute)}
+.shot figcaption b{color:var(--ink);font-weight:600}
+figure{margin:0}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="pill">Science Olympiad 2027 · Electric Vehicle · Ross School</span>
+    <h1>Science Olympiad <span>Electric Vehicle</span></h1>
+    <p>For Science Olympiad's Electric Vehicle event, I designed and built a battery-powered vehicle that drives to a target, pushes a water bottle past a line, then reverses back to a target point on time. I designed the chassis with CAD, 3D printed it, wired the electronics and wrote the code from September to December.</p>
+    <div class="btns"><a class="btn main" href="#build">See the build</a><a class="btn ghost" href="#code">View the code</a></div>
+  </div>
+  <figure class="shot">
+    <div class="ph-hero">Insert image here</div>
+  </figure>
+</div></div>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:32px}
+.stats div{background:var(--panel);padding:22px}
+.stats b{display:block;font:600 clamp(24px,3vw,32px) "Space Grotesk",sans-serif;color:var(--green)}
+.stats span{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="challenge"><div class="wrap">
+  <h2>The challenge</h2>
+  <p>The vehicle has to push a bottle filled with 80 to 100 g of beads past a bottle line, release it, and reverse to a target point in 10 to 20 seconds. It's scored like golf, so fewer points is better. Missing the target distance or time costs points, and so does a wider bottle pusher.</p>
+  <div class="stats">
+    <div><b>10–20 s</b><span>Target run time</span></div>
+    <div><b>80 × 35 cm</b><span>Max vehicle size</span></div>
+    <div><b>8 AA</b><span>Battery limit</span></div>
+    <div><b>80–100 g</b><span>Bottle weight</span></div>
+  </div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;transition:border-color .2s}
+.card:hover{border-color:rgba(46,232,138,.45)}
+.card .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(46,232,138,.1);border:1px solid rgba(46,232,138,.3);margin-bottom:16px}
+.card .ic svg{width:20px;height:20px;stroke:var(--green);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{font-size:15px;margin:0}
+.note{margin-top:22px;font-size:15px}
+@media(max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="design"><div class="wrap">
+  <h2>The design</h2>
+  <div class="cards" id="designCards"></div>
+</div></section>
+
+<style>
+.steps{display:grid;gap:56px;margin-top:32px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.step:nth-child(even) .txt{order:2}
+.step .tag{font-size:13px;color:var(--green);margin-bottom:8px}
+.step h3{font-size:24px;margin-bottom:12px}
+.step figure{text-align:center}.step figure img{border:1px solid var(--line);max-height:460px}
+.step figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+.step .figs{display:grid;gap:16px;align-items:start}
+.step .figs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.step .figs img{width:100%;aspect-ratio:3/4;object-fit:cover;max-height:none}
+.step .ph{aspect-ratio:3/4;display:grid;place-items:center;border:1px dashed var(--line);border-radius:14px;background:var(--panel);color:var(--mute);font-size:13px}
+@media(max-width:800px){.step{grid-template-columns:minmax(0,1fr);gap:20px}.step:nth-child(even) .txt{order:0}}
+</style>
+<section id="build"><div class="wrap">
+  <h2>Build process</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+.probs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.prob{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:12px}
+.prob .q{font:600 17px "Space Grotesk",sans-serif;display:flex;gap:10px}
+.prob .q::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:#ff6b6b}
+.prob .a{font-size:15px;color:var(--mute);display:flex;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.prob .a::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+@media(max-width:760px){.probs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="problems"><div class="wrap">
+  <h2>Problems I solved</h2>
+  <div class="probs" id="probs"></div>
+</div></section>
+
+<section id="final"><div class="wrap">
+  <h2>Final prototype</h2>
+  <div class="steps" id="finalSteps"></div>
+</div></section>
+
+<style>
+.codebox{margin-top:28px;background:#08110c;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.codebar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.codebar span{display:flex;gap:6px;align-items:center}
+.codebar span i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.copy{font:500 13px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:36px;padding:0 14px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--green)}
+pre{margin:0;padding:20px;font:14px/1.7 "JetBrains Mono",ui-monospace,monospace;color:#cfe9dc}
+pre .c{color:#5f7d6e}pre .k{color:var(--green)}
+.full{margin-top:14px}
+.full summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--green);font-weight:600;font-size:15px;cursor:pointer;list-style:none}
+.full summary::-webkit-details-marker{display:none}
+.full summary::after{content:"\2192";transition:transform .2s}
+.full[open] summary::after{transform:rotate(90deg)}
+.full summary:focus-visible{outline:2px solid var(--green);border-radius:6px}
+.full .codebox{margin-top:10px}
+.full pre{max-height:520px;overflow:auto}
+</style>
+<section id="code"><div class="wrap">
+  <h2>The code</h2>
+  <p>The target and bottle line distances are hidden until competition day. The code takes the distances and converts them to encoder values for you. With a 5.08 cm wheel and an encoder that reads 1,200 pulses per rotation, that's just the distance divided by the wheel's circumference, times 1,200.</p>
+  <p>Once I press the start button, the motor ramps up from low power to full speed so the wheels don't jerk the vehicle off course. I made it slow down a few rotations before the bottle line so it doesn't overshoot. Then it stops, reverses, and slows down again before the target.</p>
+  <div class="codebox">
+    <div class="codebar"><span><i></i><i></i><i></i>&nbsp; vehicle.ino</span><button class="copy" id="copyBtn" type="button">Copy</button></div>
+<pre id="codeEl"><span class="c">// Convert a distance in cm into encoder counts</span>
+<span class="k">double</span> getEncoderValue(<span class="k">double</span> distance) {
+  <span class="k">return</span> (distance / wheelCircumference) * EncoderPPR;
+}
+
+<span class="c">// Driving forward to the bottle line</span>
+<span class="k">if</span> (counter &lt;= bottleLineEncoderValue - slowDownDistanceValue) {
+  analogWrite(IN1, 255);   <span class="c">// full speed</span>
+} <span class="k">else if</span> (counter &lt;= bottleLineEncoderValue) {
+  slowDownForwards();      <span class="c">// slow speed for the final rotations</span>
+} <span class="k">else</span> {
+  stopMotor();
+  goBackwards();           <span class="c">// head back to the target</span>
+}</pre>
+  </div>
+  <details class="full" id="fullCode">
+    <summary>View the full code</summary>
+    <div class="codebox">
+      <div class="codebar"><span><i></i><i></i><i></i>&nbsp; vehicle.ino (full sketch)</span><button class="copy" id="copyFull" type="button">Copy</button></div>
+<pre id="fullEl">#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+
+//target distance + bottle line distance / 5.08 * pi * 1200
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+#define IN1 10
+#define IN2 11
+#define StartButtonPin 6
+
+// Encoder Pins
+#define ENCA 2
+#define ENCB 3
+
+// Encoder Variables
+volatile long counter = 0;
+double EncoderPPR = 1200;
+
+//Movement Logic
+boolean forward = true;
+
+// Vehicle Variable Lengths
+double vehicleLength = 48;
+double wheelCircumference = 5.08 * 3.14159;
+double bottleLineDistance = 300 - vehicleLength;  // it will go from 100-300 cm this is the distance from the target line to the bottle line
+double targetDistance = 900;                      // this will be from 500-900 cm
+
+// Movement Variables
+double bottleLineSlowdownDistance = targetDistance + bottleLineDistance - 100.00;  // takes the entire length of the track minus 1 meter before slowing down
+double targetSlowDownDistance = targetDistance + 50.00;
+long slowDownDistanceValue = 7 * EncoderPPR;
+
+double getEncoderValue(double TD) {
+  double x = (TD / wheelCircumference) * EncoderPPR;
+  return x;
+}
+
+bool SBpressed = false;
+double targetEncoderValue = getEncoderValue(targetDistance);
+double bottleLineEncoderValue = getEncoderValue(targetDistance + bottleLineDistance);
+//double slowDownEncoderValue1 = getEncoderValue(targetSlowDownDistance);
+//double slowDownEncoderValue2 = getEncoderValue(bottleLineSlowdownDistance);
+double targetDistMult;
+double rotations;
+double motorSpeed;
+
+// LCD count display (added)
+long lastLcdUpdate = 0;
+
+void ai0() {
+  if (digitalRead(3) == LOW) {
+    counter--;
+  } else {
+    counter++;
+  }
+}
+
+void ai1() {
+  if (digitalRead(2) == LOW) {
+    counter++;
+  } else {
+    counter--;
+  }
+}
+
+void goForwards() {
+  for (int x = 100; x &lt;= 255; x += 5) {
+    analogWrite(IN1, x);
+    analogWrite(IN2, 0);
+    delay(200);
+  }
+  analogWrite(IN1, 255);
+  analogWrite(IN2, 0);
+}
+
+void goBackwards() {
+  for (int x = 50; x &lt;= 255; x += 5) {
+    analogWrite(IN1, 0);
+    analogWrite(IN2, x);
+    delay(100);
+  }
+  analogWrite(IN1, 0);
+  analogWrite(IN2, 255);
+}
+
+void slowDownForwards() {
+  analogWrite(IN1, 110);  // CHANGED: 80 -&gt; 110
+  analogWrite(IN2, 0);
+}
+
+void slowDownBackwards() {
+  analogWrite(IN1, 0);
+  analogWrite(IN2, 110);  // CHANGED: 80 -&gt; 110
+}
+
+void stopMotor() {
+  analogWrite(IN1, 0);
+  analogWrite(IN2, 0);
+  delay(10);
+}
+
+void getLCD() {
+  lcd.setCursor(0, 1);
+  lcd.clear();
+  lcd.print(counter);
+}
+
+void setup() {
+  // MOTOR
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  analogWrite(IN1, 0);
+  analogWrite(IN2, 0);
+
+  pinMode(StartButtonPin, INPUT_PULLUP);
+
+  // LCD
+  lcd.init();
+  Wire.setWireTimeout(3000, true);
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print("Jake's Car");
+
+  // Encoder Setup
+  pinMode(ENCA, INPUT_PULLUP);
+  pinMode(ENCB, INPUT_PULLUP);
+
+  // Button
+  pinMode(StartButtonPin, INPUT_PULLUP);
+  digitalWrite(StartButtonPin, HIGH);
+
+  // Interrupt
+  attachInterrupt(digitalPinToInterrupt(ENCA), ai0, RISING);
+  attachInterrupt(digitalPinToInterrupt(ENCB), ai1, RISING);
+
+  SBpressed = false;
+  getLCD();
+}
+
+void loop() {
+
+  if (digitalRead(StartButtonPin) == LOW &amp;&amp; !SBpressed) {
+    SBpressed = true;
+    goForwards();
+  }
+
+  if (SBpressed &amp;&amp; forward == true) {
+    if (counter &lt;= bottleLineEncoderValue - slowDownDistanceValue) {
+      analogWrite(IN1, 255);  // hold max speed
+      analogWrite(IN2, 0);
+    } else if (counter &lt;= bottleLineEncoderValue) {
+      slowDownForwards();
+    } else {
+      stopMotor();
+      goBackwards();
+      forward = false;
+    }
+  while (forward == false) {
+    if (counter &gt; targetEncoderValue + slowDownDistanceValue) {
+      getLCD();
+      analogWrite(IN1, 0);  // hold max speed
+      analogWrite(IN2, 255);
+    } else if (counter &gt;= targetEncoderValue &amp;&amp; counter &lt;= targetEncoderValue + slowDownDistanceValue) {
+      slowDownBackwards();
+    } else {
+      stopMotor();
+      getLCD();
+      delay(1000000);
+    }
+    }
+  }
+}</pre>
+    </div>
+  </details>
+</div></section>
+
+<style>
+.award{margin-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px;border-radius:18px;border:1px dashed rgba(46,232,138,.45);background:radial-gradient(80% 120% at 0% 0%,rgba(46,232,138,.12),transparent 60%),var(--panel)}
+.award .tro{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:rgba(46,232,138,.1);border:1px solid rgba(46,232,138,.3)}
+.award .tro svg{width:32px;height:32px;stroke:var(--green);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.award h3{font-size:22px;margin-bottom:6px}
+.award p{margin:0;font-size:15px}
+.award .st{font-size:13px;color:var(--green);border:1px solid rgba(46,232,138,.35);border-radius:999px;padding:6px 14px;white-space:nowrap}
+@media(max-width:640px){.award{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="results"><div class="wrap">
+  <h2>Results</h2>
+  <div class="award">
+    <div class="tro"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg></div>
+    <div><h3>Competition results coming soon</h3><p>The vehicle competes in Science Olympiad 2027. Placement and awards will be posted here after the tournament.</p></div>
+    <span class="st">Pending</span>
+  </div>
+</div></section>
+
+<style>
+.todo{margin-top:28px;padding:28px;border:1px dashed rgba(46,232,138,.45);border-radius:16px;background:var(--panel);color:var(--mute);font-size:15px}
+.todo b{display:block;color:var(--ink);font:600 18px "Space Grotesk",sans-serif;margin-bottom:6px}
+</style>
+<section id="learned"><div class="wrap">
+  <h2>What I learned</h2>
+  <div class="todo"><b>Write this section</b>What you learned from building the vehicle, what you'd do differently, and what's next. Replace this box once it's written.</div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+<footer><div class="wrap"><span>Jake Kercheval · Ross School</span><span>Science Olympiad 2027 · Electric Vehicle C</span></div></footer>
+
+<script>
+{
+const icon=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
+const design=[
+  ['Chassis','Two 200 × 200 mm PLA halves joined by a dovetail joint, designed in Tinkercad and 3D printed.',icon('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M12 6v12M9 9l3 1.5L9 12M15 12l-3 1.5 3 1.5"/>')],
+  ['Drivetrain','550 rpm gear motor driving the rear axle through a bevel gear, on carbon fiber axles.',icon('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>')],
+  ['Control','Arduino Uno with an optical encoder for accuracy, plus an LCD that shows data during setup.',icon('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>')],
+  ['Bottle pusher','A narrow, custom-printed V shape that centers the bottle.',icon('<path d="M4 4l8 12 8-12M12 16v4"/>')]
+];
+document.getElementById('designCards').innerHTML=design.map(([t,d,i])=>`<div class="card"><div class="ic">${i}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const steps=[
+  
+  ['First design','First prototype',['Before designing the chassis, I wired the motor, encoder, Arduino and LCD on my desk to make sure everything worked together.','My chassis is split into two halves joined by a dovetail. Before printing the full halves, I printed a tolerance test to make sure the joint fit.','The first half came off the printer with the motor hole, legs and motor support built in. It showed me what needed fixing before the final version.','The front legs took a lot of trial and error, since the original ones couldn\u2019t hold the ball bearings. I ended up going with clamp-on legs with a very low tolerance. But I later had to redesign them to be part of the chassis rather than clamped on.'],['images/electronics.jpg','images/first-prototype.jpg','images/final-vehicle.jpg','images/dovetail-test.jpg'],['All the electronics wired up and working on my desk.','The first prototype of one of the chassis halves.','The finished first prototype.','Dovetail tolerance test between the two chassis halves.']],
+  ['Final design','Revised parts',['I put all the electronics in the middle of the chassis to keep the center of gravity stable. That way the weight sits evenly between the front and rear axles instead of loading up on one side.','To fix the drift, I redesigned the chassis so the axle mounts are printed integrated into the chassis instead of being glued on. On the first version, each mount was glued on by hand, so they never lined up perfectly and the axles ended up slightly crooked. That was enough to pull the vehicle off a straight line.','Now the mounts come off the printer with the chassis, so their position is set by the CAD model, not by me. Both mounts on an axle line up exactly, which keeps the axle square to the chassis and the vehicle driving straight.','I also added a screw terminal board to the Arduino. Jumper wires can slip out with all the vibration from driving, and a loose wire on competition day would end the run.','Also, I printed a new stand for the LCD display. The old one was weak, so I redesigned it to hold the screen firmly in place and prevent a construction error, which would end the run.'],['','images/revised-axle-mount.jpg','images/lcd-stand.jpg','images/final-prototype.jpg'],['Final prototype','Revised parts: the rear axle mount printed into the chassis.','The new LCD stand, with the screw terminal board on the Arduino behind it.','Electronics centered on the chassis to keep the center of gravity stable and prevent drift.']]
+];
+const renderStep=([tag,h,p,src,cap])=>{const ps=[].concat(p),ss=[].concat(src),cs=[].concat(cap);return `<div class="step"><div class="txt"><div class="tag">${tag}</div><h3>${h}</h3>${ps.map(x=>`<p>${x}</p>`).join('')}</div><div class="figs${ss.length>1?' two':''}">${ss.map((s,i)=>`<figure>${s?`<img src="${s}" alt="${cs[i]}" loading="lazy">`:`<div class="ph">Photo coming soon</div>`}<figcaption>${cs[i]}</figcaption></figure>`).join('')}</div></div>`};
+document.getElementById('steps').innerHTML=steps.slice(0,1).map(renderStep).join('');
+document.getElementById('finalSteps').innerHTML=steps.slice(1).map(renderStep).join('');
+
+const probs=[
+  ['Front legs couldn\u2019t hold the ball bearings','Redesigned them in CAD and printed them right onto the chassis, with a 6 mm bearing hole. The third version worked.'],
+  ['Vehicle jerked off course at high speed','In the code, I made it so the vehicle builds up to speed rather than starting at the maximum.'],
+  ['Timing-based code was inconsistent because the bottle\u2019s weight changed how far it traveled','Switched to the optical encoder so the vehicle measures actual distance.'],
+  ['Forward code still wasn\u2019t working','Turned out to be mechanical: the axle was slipping in the wheel hub. Gluing it fixed it.'],
+  ['Vehicle overshot the bottle line','The reverse run starts counting from the overshoot, so it corrects on the way back.'],
+  ['Vehicle drifted off a straight line','Traced it to the axle mounts, which were glued on. Ended up reprinting the chassis with the mounts built into the design so they line up exactly.']
+];
+document.getElementById('probs').innerHTML=probs.map(([q,a])=>`<div class="prob"><div class="q">${q}</div><div class="a">${a}</div></div>`).join('');
+
+const btnF=document.getElementById('copyFull');
+btnF.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById('fullEl').textContent);btnF.textContent='Copied';}
+  catch(e){btnF.textContent='Select and copy';}
+  setTimeout(()=>btnF.textContent='Copy',1600);
+});
+const btn=document.getElementById('copyBtn');
+btn.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById('codeEl').textContent);btn.textContent='Copied';}
+  catch(e){btn.textContent='Select and copy';}
+  setTimeout(()=>btn.textContent='Copy',1600);
+});
+}
+</script>
+</body>
+</html>
