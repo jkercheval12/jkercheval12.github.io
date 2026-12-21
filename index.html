@@ -94,7 +94,59 @@
     /* Contact */
     .signup-section .btn { margin: 0.4rem; }
     .contact-section .card a { color: var(--teal); }
+  
+    /* Visual refresh: matches the Electric Vehicle project. */
+    :root { color-scheme: dark; --teal:#2ee88a; --panel:#0d1411; --line:#1c2a23; --bs-primary:#2ee88a; }
+    html { scroll-padding-top: 82px; }
+    body { background:#060a08; color:#eef5f1; font-family:Inter,system-ui,sans-serif; letter-spacing:0; }
+    h1,h2,h3,h4,h5,.info-section h2,.research-head { font-family:"Space Grotesk",Inter,sans-serif; letter-spacing:0; text-transform:none; }
+    #mainNav, #mainNav.navbar-shrink { background:rgba(6,10,8,.94); border-bottom:1px solid var(--line); backdrop-filter:blur(12px); min-height:64px; }
+    #mainNav .navbar-brand,#mainNav.navbar-shrink .navbar-brand { color:#eef5f1; font-family:"Space Grotesk",sans-serif; }
+    #mainNav .nav-link,#mainNav.navbar-shrink .nav-link { color:#b5c7bd; padding:1.2rem .85rem; }
+    #mainNav .nav-link:hover,#mainNav.navbar-shrink .nav-link:hover,#mainNav .nav-link.active { color:var(--teal); border-color:var(--teal); }
+    #mainNav .navbar-toggler { color:var(--teal); border-color:var(--line); }
+    .masthead { min-height: min(720px, 88vh); height:auto; padding:10rem 0 8rem; background:radial-gradient(ellipse at 50% 30%,rgba(46,232,138,.14),transparent 65%),linear-gradient(180deg,rgba(6,10,8,.60),#060a08),url("assets/img/bg-masthead.jpg") center/cover; }
+    .masthead h1,.masthead .h1 { font-family:"Space Grotesk",sans-serif; font-size:clamp(2.6rem,7vw,5.5rem); line-height:1.05; letter-spacing:-.045em; background:none; color:#eef5f1; -webkit-text-fill-color:#eef5f1; }
+    .masthead .eyebrow { border-color:rgba(46,232,138,.45); background:#0d1411; }
+    .btn,.btn-outline-light { font-family:Inter,sans-serif; letter-spacing:.01em; text-transform:none; font-size:.95rem; font-weight:600; padding:.9rem 1.4rem; border-radius:9px; box-shadow:none!important; }
+    .btn-primary { background:#2ee88a; border-color:#2ee88a; color:#060a08; }
+    .btn-primary:hover,.btn-primary:focus { background:#73f5af; border-color:#73f5af; color:#060a08; }
+    .btn-outline-light { color:#eef5f1; border-color:#53665b; }
+    .btn-outline-light:hover { background:#1c2a23; color:#eef5f1; border-color:var(--teal); }
+    .projects-section.bg-light,.about-section,.info-section,.signup-section,.contact-section.bg-black,.footer.bg-black { background:#060a08!important; }
+    .projects-section,.info-section,.about-section,.signup-section { padding:5rem 0; border-top:1px solid var(--line); }
+    .projects-section .row.gx-0 { background:var(--panel); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+    .projects-section .featured-text { border:0; padding:2rem; text-align:left!important; }
+    .projects-section h4,.projects-section h5 { color:#eef5f1; font-weight:600; }
+    .text-black-50,.text-white-50,.info-card,.info-section .sub,.featured-text ul { color:#a9bcb1!important; }
+    .ev-photo,.ph { background-color:#0a100d; border-radius:0; }
+    .ev-photo img { transition:transform .25s ease; }
+    .ev-photo:hover img { transform:scale(1.025); }
+    .ph { background-image:linear-gradient(rgba(46,232,138,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(46,232,138,.06) 1px,transparent 1px); background-size:28px 28px; color:#93a69c; }
+    .research-head { margin-top:3rem; font-size:1.5rem; }
+    .research-card { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--teal); border-radius:14px; max-width:none; padding:1.75rem; }
+    .info-section h2 { font-size:clamp(1.8rem,4vw,2.5rem); margin-bottom:1.5rem; }
+    .info-card,.contact-section .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:1.5rem; }
+    .info-card:hover,.research-card:hover { border-color:#355444; }
+    .contact-section .card h4 { color:#eef5f1; }
+    .contact-section .card hr { border-color:var(--teal); }
+    .text-primary,a { color:var(--teal)!important; }
+    a.btn-primary { color:#060a08!important; }
+    a.btn-outline-light { color:#eef5f1!important; }
+    .chip { font-size:.72rem; letter-spacing:.03em; border-color:#315b44; background:rgba(46,232,138,.05); }
+    .chip.soon { color:#a9bcb1; border-color:#53665b; background:transparent; }
+    .todo { color:#e2ba77; border-color:#795e36; background:rgba(226,186,119,.05); }
+    .about-photo { border-color:var(--teal); }
+    .signup-section { background:radial-gradient(ellipse at center,rgba(46,232,138,.09),transparent 65%),#060a08!important; }
+    .contact-section { padding:1rem 0 3rem; }
+    .footer { border-top:1px solid var(--line); padding:2rem 0; }
+    a:focus-visible,button:focus-visible { outline:2px solid var(--teal); outline-offset:4px; }
+    @media(max-width:991px){ #mainNav .nav-link,#mainNav.navbar-shrink .nav-link { padding:.7rem 0; } .masthead { min-height:70vh; padding:8rem 0 5rem; } .projects-section .featured-text { padding:1.5rem; } }
+    @media(max-width:575px){ .masthead .btn + .btn { margin-left:0; } .masthead .btn { display:block; margin:.6rem auto; max-width:240px; } .projects-section,.info-section,.about-section,.signup-section { padding:3.5rem 0; } .contact-section .card { overflow-wrap:anywhere; } }
+    @media(prefers-reduced-motion:reduce){ *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body id="page-top">
 
